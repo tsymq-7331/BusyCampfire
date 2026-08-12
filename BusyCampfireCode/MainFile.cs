@@ -26,7 +26,7 @@ public partial class MainFile : Node
      
         _ = new ForgingHammer();
         _ = new ForgingHammerPool();
-        ModConfig.Load<BusyCampfireConfig>();
+        ModConfigRegistry.Register(ModId, new BusyCampfireConfig());
         RuntimeMode = new RuntimeModeCoordinator();
 
         Harmony harmony = new(ModId);
