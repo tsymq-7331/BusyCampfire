@@ -16,7 +16,8 @@ internal static class BusyCampfireHatchPatches
     private static readonly SavedSpireField<Player, int> HatchMultiplier =
         new(_ => 0, "BusyCampfireHatchMultiplier");
 
-    private static readonly Dictionary<Player, CampfireUseState> HatchUses = [];
+    private static readonly SavedSpireField<Player, int> LastHatchLocation =
+        new(_ => -1, "BusyCampfireLastHatchLocation");
 
     private static bool Enabled => MainFile.IsInitialized && MainFile.RuntimeMode.GameplayChangesAllowed;
 
@@ -50,7 +51,7 @@ internal static class BusyCampfireHatchPatches
     {
         private static void Postfix(Player player, ref List<RestSiteOption> __result)
         {
-            if (!Enabled)
+            if (!Enabled || player.GetRelic<Byrdine>() != null)
                 return;
 
             int liveEggCount = CountEggs(player);
@@ -75,7 +76,8 @@ internal static class BusyCampfireHatchPatches
 
     private sealed class PersistentHatchRestSiteOption(Player owner) : HatchRestSiteOption(owner)
     {
-        public override bool IsEnabled => !WasUsedHere(Owner);
+        public override bool IsEnabled =>
+            Owner.GetRelic<Byrdine>() == null && !WasUsedHere(Owner);
 
         public override async Task<bool> OnSelect()
         {
@@ -92,7 +94,8 @@ internal static class BusyCampfireHatchPatches
 
             if (Owner.GetRelic<Byrdpip>() == null)
             {
-                await base.OnSelect();
+                if (!await base.OnSelect())
+                    return false;
             }
             else
             {
@@ -123,35 +126,12 @@ internal static class BusyCampfireHatchPatches
     private static int CountEggs(Player player) =>
         PileType.Deck.GetPile(player).Cards.Count(card => card is ByrdonisEgg);
 
-    private static bool WasUsedHere(Player player)
-    {
-        CampfireUseState state = GetState(player);
-        return state.Used;
-    }
+    private static bool WasUsedHere(Player player) =>
+        LastHatchLocation[player] == GetLocationKey(player);
 
-    private static void MarkUsedHere(Player player)
-    {
-        CampfireUseState state = GetState(player);
-        HatchUses[player] = state with { Used = true };
-    }
+    private static void MarkUsedHere(Player player) =>
+        LastHatchLocation[player] = GetLocationKey(player);
 
-    private static CampfireUseState GetState(Player player)
-    {
-        CampfireUseState current = new(
-            player.RunState.CurrentActIndex,
-            player.RunState.TotalFloor,
-            Used: false);
-
-        if (!HatchUses.TryGetValue(player, out CampfireUseState saved) ||
-            saved.ActIndex != current.ActIndex ||
-            saved.TotalFloor != current.TotalFloor)
-        {
-            HatchUses[player] = current;
-            return current;
-        }
-
-        return saved;
-    }
-
-    private readonly record struct CampfireUseState(int ActIndex, int TotalFloor, bool Used);
+    private static int GetLocationKey(Player player) =>
+        player.RunState.CurrentActIndex * 10000 + player.RunState.TotalFloor;
 }

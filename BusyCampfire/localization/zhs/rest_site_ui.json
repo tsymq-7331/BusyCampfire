@@ -1,8 +1,19 @@
 {
   "OPTION_LIFT.description": "锻炼并使你在战斗开始时多获得[gold]1点力量[/gold]。没有总次数上限。",
-  "OPTION_KINDLE.description": "为南瓜蜡烛添火，增加5场持续次数。效果存续期间再次添火还会使每场战斗的额外能量增加1点。",
+  "OPTION_KINDLE.description": "为南瓜蜡烛添火，增加5场持续次数。效果存续期间再次添火还会使每场战斗的额外能量增加1点。{NextKindlePreview}",
+  "OPTION_KINDLE.nextPreview": "\n添火后：持续[gold]{NextRemaining}[/gold]场战斗，每回合[gold]+{NextEnergy}[/gold]点能量。",
   "OPTION_CLONE.description": "复制牌组中所有带有[gold]克隆[/gold]的牌。",
   "OPTION_DIG.description": "获得一件遗物。",
-  "OPTION_HATCH.description": "孵化牌组中的异鸟宝宝蛋；每个营火最多孵化一次，蛋的数量决定产生的异鸟侍从数量。",
-  "OPTION_MEND.description": "治疗一名队友，并触发治疗者自己的营火治疗奖励遗物。"
+  "OPTION_HATCH.description": "孵化异鸟宝宝蛋并获得雏鸟，将蛋转化为异鸟俯冲。每个营火最多孵化一次；此前孵化过的蛋数决定本次生成的俯冲数量。打出6张异鸟俯冲后，雏鸟可在营火进化。",
+  "OPTION_MEND.description": "治疗一名队友，并触发治疗者自己的营火治疗奖励遗物。{ExtraText}",
+  "BUSYCAMPFIRE_MEND_EXTRA.regal_pillow": "[gold]皇家枕头[/gold]：为自己回复[gold]{Heal}[/gold]点生命。",
+  "BUSYCAMPFIRE_MEND_EXTRA.stone_humidifier": "[gold]石炉加湿器[/gold]：使自己获得[gold]{MaxHp}[/gold]点最大生命。",
+  "BUSYCAMPFIRE_MEND_EXTRA.tiny_mailbox": "[gold]小邮箱[/gold]：为自己生成药水奖励。",
+  "BUSYCAMPFIRE_MEND_EXTRA.dream_catcher": "[gold]捕梦网[/gold]：为自己生成卡牌奖励。",
+  "BUSYCAMPFIRE_SMITH_EXTRA.forging_hammer": "[gold]锻造锤[/gold]：锻造未附魔的牌后，额外获得一个随机适用的原版正面附魔。",
+  "OPTION_CO_SMITH.name": "共鸣锻造",
+  "OPTION_CO_SMITH.description": "选择一名队友，从其牌组中挑选一张牌为其[gold]升级[/gold]。{TargetPreview}",
+  "OPTION_CO_SMITH.descriptionDisabled": "当前没有队友拥有可升级的牌。",
+  "OPTION_CO_SMITH.targetPreview": "\n目标：[gold]{Name}[/gold]（可升级 [gold]{Count}[/gold] 张牌）",
+  "OPTION_CO_SMITH.selectPrompt": "选择一张 {Name} 的牌进行升级"
 }

@@ -14,6 +14,7 @@ namespace BusyCampfire.BusyCampfireCode;
 public partial class MainFile : Node
 {
     public const string ModId = "BusyCampfire";
+    public const string ModVersion = "1.0.5";
 
     public static MegaCrit.Sts2.Core.Logging.Logger Logger { get; } = new(ModId, MegaCrit.Sts2.Core.Logging.LogType.Generic);
     internal static RuntimeModeCoordinator RuntimeMode { get; private set; } = null!;
@@ -25,13 +26,17 @@ public partial class MainFile : Node
         //Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(Assembly.GetExecutingAssembly());
      
         _ = new ForgingHammer();
+        _ = new ResonantAnvil();
         _ = new ForgingHammerPool();
-        ModConfigRegistry.Register(ModId, new BusyCampfireConfig());
+        BusyCampfireConfig config = new();
+        ModConfigRegistry.Register(ModId, config);
+        config.ConfigChanged += (_, _) => RestSiteLayoutPatch.RefreshCurrentRoom();
+        config.OnConfigReloaded += RestSiteLayoutPatch.RefreshCurrentRoom;
         RuntimeMode = new RuntimeModeCoordinator();
 
         Harmony harmony = new(ModId);
         harmony.PatchAll();
         IsInitialized = true;
-        Logger.Info("火堆更加忙碌已成功加载。");
+        Logger.Info($"火堆更加忙碌 v{ModVersion} 已成功加载。");
     }
 }

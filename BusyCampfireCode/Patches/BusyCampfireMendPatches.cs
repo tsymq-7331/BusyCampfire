@@ -2,9 +2,12 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.RestSite;
+using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
 using BusyCampfire.BusyCampfireCode.Diagnostics;
 
 namespace BusyCampfire.BusyCampfireCode.Patches;
@@ -26,6 +29,57 @@ internal static class BusyCampfireMendPatches
         {
             if (Enabled)
                 __result = CompleteAndTriggerOwnerRelics(__instance, __result);
+        }
+    }
+
+    [HarmonyPatch(typeof(Hook), nameof(Hook.ModifyExtraRestSiteMendText))]
+    private static class MendExtraTextPatch
+    {
+        private static void Postfix(Player player, ref IReadOnlyList<LocString> __result)
+        {
+            if (!Enabled)
+                return;
+
+            List<LocString>? extras = null;
+
+            RegalPillow? pillow = player.GetRelic<RegalPillow>();
+            if (pillow != null)
+            {
+                LocString? line = LocString.GetIfExists("rest_site_ui", "BUSYCAMPFIRE_MEND_EXTRA.regal_pillow");
+                if (line != null)
+                {
+                    line.Add("Heal", pillow.DynamicVars.Heal.BaseValue);
+                    (extras ??= [.. __result]).Add(line);
+                }
+            }
+
+            StoneHumidifier? humidifier = player.GetRelic<StoneHumidifier>();
+            if (humidifier != null)
+            {
+                LocString? line = LocString.GetIfExists("rest_site_ui", "BUSYCAMPFIRE_MEND_EXTRA.stone_humidifier");
+                if (line != null)
+                {
+                    line.Add("MaxHp", humidifier.DynamicVars.MaxHp.BaseValue);
+                    (extras ??= [.. __result]).Add(line);
+                }
+            }
+
+            if (player.GetRelic<TinyMailbox>() != null)
+            {
+                LocString? line = LocString.GetIfExists("rest_site_ui", "BUSYCAMPFIRE_MEND_EXTRA.tiny_mailbox");
+                if (line != null)
+                    (extras ??= [.. __result]).Add(line);
+            }
+
+            if (player.GetRelic<DreamCatcher>() != null)
+            {
+                LocString? line = LocString.GetIfExists("rest_site_ui", "BUSYCAMPFIRE_MEND_EXTRA.dream_catcher");
+                if (line != null)
+                    (extras ??= [.. __result]).Add(line);
+            }
+
+            if (extras != null)
+                __result = extras;
         }
     }
 

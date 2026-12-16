@@ -4,6 +4,11 @@
   "BUSYCAMPFIRE-ENABLE_MOD.title": "启用模组",
   "BUSYCAMPFIRE-BUSY_CAMPFIRE.title": "火堆设置",
   "BUSYCAMPFIRE-TINY_TENT_SHOP_WEIGHT_MULTIPLIER.title": "小帐篷商店出现权重倍率（仅单人）",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.title": "营火选项布局",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.hover.desc": "纯本地视觉偏好（不影响多人同步），修改后在营火内立即生效。\n• 双排居中：超过5个选项时自动拆分为居中两排，图标清晰且支持手柄上下左右导航。\n• 篝火上方弧形环绕：核心选项居中于篝火上方拱弧，遗物选项对称分布在两侧（10个以上自动展开双层弧）。\n• 自动缩放单排：保留单排并等比缩小。",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.TwoRowCentered": "双排居中（推荐）",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.CampfireArc": "篝火上方弧形环绕",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.AutoScaleSingleRow": "自动缩放单排",
   "BUSYCAMPFIRE-ENABLE_DETAILED_TEST_LOGS.title": "启用详细测试日志",
   "BUSYCAMPFIRE-DIAGNOSTICS.title": "诊断",
   "BUSYCAMPFIRE-LOG_MODE_CHANGES.title": "记录模式变更"

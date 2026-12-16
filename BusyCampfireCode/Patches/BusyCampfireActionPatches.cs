@@ -1,6 +1,8 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Entities.RestSite;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Random;
@@ -158,5 +160,93 @@ internal static class BusyCampfirePumpkinCandlePatches
             if (Enabled)
                 __result = RemainingUses(__instance);
         }
+    }
+
+    [HarmonyPatch(typeof(RelicModel), "get_DynamicDescription")]
+    private static class DynamicDescriptionPatch
+    {
+        private static void Postfix(RelicModel __instance, ref LocString __result)
+        {
+            if (__instance is PumpkinCandle candle)
+                ApplyActiveStatusVariable(candle, __result);
+        }
+    }
+
+    [HarmonyPatch(typeof(RelicModel), "get_DynamicEventDescription")]
+    private static class DynamicEventDescriptionPatch
+    {
+        private static void Postfix(RelicModel __instance, ref LocString __result)
+        {
+            if (__instance is PumpkinCandle candle)
+                ApplyActiveStatusVariable(candle, __result);
+        }
+    }
+
+    [HarmonyPatch(typeof(KindleRestSiteOption), "get_Description")]
+    private static class KindleDescriptionPatch
+    {
+        private static void Postfix(KindleRestSiteOption __instance, ref LocString __result)
+        {
+            if (!Enabled)
+            {
+                __result.Add("NextKindlePreview", string.Empty);
+                return;
+            }
+
+            Player? owner = Traverse.Create(__instance).Property("Owner").GetValue<Player>();
+            PumpkinCandle? candle = owner?.GetRelic<PumpkinCandle>();
+            if (candle == null)
+            {
+                __result.Add("NextKindlePreview", string.Empty);
+                return;
+            }
+
+            int remaining = RemainingUses(candle);
+            int nextRemaining = remaining <= 0
+                ? PumpkinCandle.kindleAmount
+                : remaining + PumpkinCandle.kindleAmount;
+            int nextEnergy = remaining <= 0
+                ? candle.DynamicVars.Energy.IntValue
+                : candle.DynamicVars.Energy.IntValue + EnergyBonus(candle) + 1;
+
+            LocString? preview = LocString.GetIfExists("rest_site_ui", "OPTION_KINDLE.nextPreview");
+            if (preview == null)
+            {
+                __result.Add("NextKindlePreview", string.Empty);
+                return;
+            }
+
+            preview.Add("NextRemaining", nextRemaining);
+            preview.Add("NextEnergy", nextEnergy);
+            __result.Add("NextKindlePreview", preview);
+        }
+    }
+
+    private static void ApplyActiveStatusVariable(PumpkinCandle candle, LocString description)
+    {
+        if (!Enabled || candle.IsCanonical)
+        {
+            description.Add("CurrentEnergyStatus", string.Empty);
+            return;
+        }
+
+        int remaining = RemainingUses(candle);
+        if (remaining <= 0)
+        {
+            description.Add("CurrentEnergyStatus", string.Empty);
+            return;
+        }
+
+        LocString? activeStatus = LocString.GetIfExists("relics", "PUMPKIN_CANDLE.activeStatus");
+        if (activeStatus == null)
+        {
+            description.Add("CurrentEnergyStatus", string.Empty);
+            return;
+        }
+
+        int totalEnergy = candle.DynamicVars.Energy.IntValue + EnergyBonus(candle);
+        activeStatus.Add("Remaining", remaining);
+        activeStatus.Add("Energy", totalEnergy);
+        description.Add("CurrentEnergyStatus", activeStatus);
     }
 }

@@ -4,6 +4,11 @@
   "BUSYCAMPFIRE-ENABLE_MOD.title": "Enable Mod",
   "BUSYCAMPFIRE-BUSY_CAMPFIRE.title": "BusyCampfire",
   "BUSYCAMPFIRE-TINY_TENT_SHOP_WEIGHT_MULTIPLIER.title": "Tiny Tent Shop Weight Multiplier (Single-player Only)",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.title": "Rest Site Option Layout",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.hover.desc": "Local visual preference only (multiplayer-safe); updates immediately inside a Rest Site.\n• Two-Row Centered: splits 6+ options into two centered rows with directional controller navigation.\n• Campfire Upper Arc: centers core options along an upper arch above the campfire with relic options flanking both sides (dual concentric arcs for 10+).\n• Auto-Scale Single Row: keeps a single row and scales down when crowded.",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.TwoRowCentered": "Two-Row Centered (Recommended)",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.CampfireArc": "Campfire Upper Arc",
+  "BUSYCAMPFIRE-REST_SITE_LAYOUT_MODE.AutoScaleSingleRow": "Auto-Scale Single Row",
   "BUSYCAMPFIRE-ENABLE_DETAILED_TEST_LOGS.title": "Enable Detailed Test Logs",
   "BUSYCAMPFIRE-DIAGNOSTICS.title": "Diagnostics",
   "BUSYCAMPFIRE-LOG_MODE_CHANGES.title": "Log Mode Changes"

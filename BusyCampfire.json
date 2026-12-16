@@ -3,8 +3,8 @@
   "name": "火堆更加忙碌",
   "author": "tsymq-7331",
   "description": "围绕营火行为与营火遗物扩展的《杀戮尖塔 2》Mod。",
-  "version": "v1.0.0",
-  "min_game_version": "0.107.0",
+  "version": "v1.0.5",
+  "min_game_version": "0.114.0",
   "has_pck": true,
   "has_dll": true,
   "dependencies": [

@@ -1,8 +1,19 @@
 {
   "OPTION_LIFT.description": "Lift to gain [gold]1 additional Strength[/gold] at the start of combat. There is no total limit.",
-  "OPTION_KINDLE.description": "Kindle Pumpkin Candle for 5 more combats. Kindling while active also increases its Energy bonus by 1.",
+  "OPTION_KINDLE.description": "Kindle Pumpkin Candle for 5 more combats. Kindling while active also increases its Energy bonus by 1.{NextKindlePreview}",
+  "OPTION_KINDLE.nextPreview": "\nAfter Kindling: [gold]+{NextEnergy}[/gold] Energy per turn for [gold]{NextRemaining}[/gold] combats.",
   "OPTION_CLONE.description": "Copy every card in your deck with [gold]Clone[/gold].",
   "OPTION_DIG.description": "Obtain a relic.",
-  "OPTION_HATCH.description": "Hatch the Byrdonis Eggs in your deck. This can be done once per Rest Site, and the egg count determines the number of Byrdpip cards created.",
-  "OPTION_MEND.description": "Heal a teammate and trigger the healer's own Rest Site healing-reward relics."
+  "OPTION_HATCH.description": "Hatch Byrdonis Eggs to gain Byrdpip and turn the Eggs into Byrd Swoop cards. This can be done once per Rest Site; the stored Egg count determines how many Byrd Swoop cards are created. After playing Byrd Swoop 6 times, Byrdpip can evolve at a Rest Site.",
+  "OPTION_MEND.description": "Heal a teammate and trigger the healer's own Rest Site healing-reward relics.{ExtraText}",
+  "BUSYCAMPFIRE_MEND_EXTRA.regal_pillow": "[gold]Regal Pillow[/gold]: Heal yourself for [gold]{Heal}[/gold] HP.",
+  "BUSYCAMPFIRE_MEND_EXTRA.stone_humidifier": "[gold]Stone Humidifier[/gold]: Gain [gold]{MaxHp}[/gold] Max HP.",
+  "BUSYCAMPFIRE_MEND_EXTRA.tiny_mailbox": "[gold]Tiny Mailbox[/gold]: Gain potion rewards.",
+  "BUSYCAMPFIRE_MEND_EXTRA.dream_catcher": "[gold]Dream Catcher[/gold]: Gain a card reward.",
+  "BUSYCAMPFIRE_SMITH_EXTRA.forging_hammer": "[gold]Forging Hammer[/gold]: Smithing an unenchanted card also grants a random applicable vanilla Enchantment.",
+  "OPTION_CO_SMITH.name": "Co-Smith",
+  "OPTION_CO_SMITH.description": "Choose a teammate and [gold]Upgrade[/gold] a card of your choice from their deck.{TargetPreview}",
+  "OPTION_CO_SMITH.descriptionDisabled": "No teammates have upgradable cards.",
+  "OPTION_CO_SMITH.targetPreview": "\nTarget: [gold]{Name}[/gold] ([gold]{Count}[/gold] upgradable)",
+  "OPTION_CO_SMITH.selectPrompt": "Choose a card from {Name}'s deck to Upgrade"
 }

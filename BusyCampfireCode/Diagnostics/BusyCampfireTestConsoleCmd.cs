@@ -71,6 +71,7 @@ public sealed class BusyCampfireTestConsoleCmd : AbstractConsoleCmd
         yield return ModelDb.Relic<MeatCleaver>();
         yield return ModelDb.Relic<Shovel>();
         yield return ModelDb.Relic<ForgingHammer>();
+        yield return ModelDb.Relic<ResonantAnvil>();
     }
 
     private static async Task ObtainAll(IEnumerable<RelicModel> relics, Player player)

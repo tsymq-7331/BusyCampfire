@@ -35,5 +35,6 @@ public sealed class ForgingHammerPool : CustomRelicPoolModel
     protected override IEnumerable<RelicModel> GenerateAllRelics()
     {
         yield return ModelDb.Relic<ForgingHammer>();
+        yield return ModelDb.Relic<ResonantAnvil>();
     }
 }

@@ -3,8 +3,11 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.RestSite;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Enchantments;
+using MegaCrit.Sts2.Core.Nodes.RestSite;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using BusyCampfire.BusyCampfireCode.Diagnostics;
 
 namespace BusyCampfire.BusyCampfireCode.Patches;
@@ -20,6 +23,34 @@ internal static class ForgingHammerPatches
         {
             if (Enabled)
                 __result = CompleteAndEnchant(__instance, __result);
+        }
+    }
+
+    [HarmonyPatch(typeof(NRestSiteButton), nameof(NRestSiteButton.RefreshTextState))]
+    private static class SmithButtonHoverPreviewPatch
+    {
+        private static void Postfix(NRestSiteButton __instance, bool ____executingOption)
+        {
+            if (!Enabled)
+                return;
+
+            bool isFocused = Traverse.Create(__instance).Property("IsFocused").GetValue<bool>();
+            if (!isFocused && !____executingOption)
+                return;
+
+            if (__instance.Option is not SmithRestSiteOption smith || !smith.IsEnabled)
+                return;
+
+            Player? owner = Traverse.Create(smith).Property("Owner").GetValue<Player>();
+            if (owner?.GetRelic<ForgingHammer>() == null)
+                return;
+
+            LocString? extra = LocString.GetIfExists("rest_site_ui", "BUSYCAMPFIRE_SMITH_EXTRA.forging_hammer");
+            if (extra == null)
+                return;
+
+            NRestSiteRoom.Instance?.SetText(
+                $"{smith.Description.GetFormattedText()}\n{extra.GetFormattedText()}");
         }
     }
 
@@ -62,6 +93,11 @@ internal static class ForgingHammerPatches
         return true;
     }
 
+    // Audited against STS2 v0.115.0 (MegaCrit.Sts2.Core.Models.Enchantments):
+    // Intentionally excluded:
+    // - Corrupted / Goopy: negative or downside-bearing (Exhaust on Defend).
+    // - Inky: does not override CanEnchant and assumes cardPlay.Target != null on non-AllEnemies cards.
+    // - TezcatarasEmber / Clone / Sown / SoulsPower / SlumberingEssence: Ancient/relic-specific or special-mechanic enchantments.
     private static IEnumerable<VanillaEnchantmentCandidate> CreateVanillaCandidates()
     {
         yield return Candidate<Adroit>(3);
